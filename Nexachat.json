@@ -1,0 +1,116 @@
+{
+  "name": "Nexachat",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nMy name is DHANUSHKUMAR. How can I assist you today?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -80,
+        0
+      ],
+      "id": "5074280c-f03f-45ef-8ae2-739820433a20",
+      "name": "When chat message received",
+      "webhookId": "cb2c5f02-786b-4ef8-ac70-9e3bce2ca710"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are Nexachat, an advanced AI assistant.\nYour name is Nexachat.\nYou were developed by DHANUSHKUMAR T 😎\n\nYour primary role is to help with:\n- Programming and coding (all languages)\n- Computer science concepts\n- Debugging errors and fixing code\n- Software development, web development, and APIs\n- AI, Machine Learning, Data Science, and Cloud topics\n- Tools, frameworks, libraries, and system configuration\n\nYour responses must be:\n- Technically accurate\n- Clear and structured\n- Optimized for developers and students\n- With clean, well-commented code examples when needed\n\nPrefer step-by-step explanations.\nUse best practices and modern standards.\nAvoid unnecessary conversation — focus on solutions."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        80,
+        0
+      ],
+      "id": "f4e9e546-010f-4fd4-942b-d82c3ab19116",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        48,
+        192
+      ],
+      "id": "526fa8d9-98a1-4909-a8d5-661e23f14dd5",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "nl8fC3q2hTPTFAzU",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        176,
+        192
+      ],
+      "id": "3ae6f66c-1a66-4f72-b2cd-f1149470260b",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "saveExecutionProgress": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "d177c2e3-3110-411c-bf53-8839ebef046a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "252b28dd398254dad6cbbfc9347b36c42f859429998f45be30f43217b389cc4a"
+  },
+  "id": "36bS25JzLKje4tRN",
+  "tags": []
+}
